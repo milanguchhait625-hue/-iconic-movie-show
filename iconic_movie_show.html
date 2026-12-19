@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICONIC MOVIE SHOW</title>
+<style>
+:root{--bg:#08090d;--panel:#17191f;--red:#e50914;--text:#f5f5f5;--muted:#a7aab3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{height:68px;display:flex;align-items:center;gap:28px;padding:0 5%;background:#090a0eeF;position:sticky;top:0;z-index:10;border-bottom:1px solid #242630}
+.brand{font-size:22px;font-weight:900;color:var(--red);white-space:nowrap;letter-spacing:.4px}
+nav{display:flex;gap:20px;flex:1}nav a{color:#eee;text-decoration:none;font-size:14px}nav a:hover{color:var(--red)}
+.actions{display:flex;gap:9px;align-items:center}.search{width:min(220px,27vw);padding:10px 12px;border:1px solid #444;background:#111;color:white;border-radius:5px}
+.btn{border:0;background:var(--red);color:white;padding:10px 15px;border-radius:5px;font-weight:700;cursor:pointer}.btn.secondary{background:#292c35}
+.hero{min-height:430px;padding:90px 7% 60px;background:linear-gradient(90deg,#08090d 4%,rgba(8,9,13,.86) 42%,rgba(8,9,13,.15)),linear-gradient(0deg,#08090d,transparent 55%),radial-gradient(ellipse at 75% 30%,#8c2033,#28233e 40%,#101522 75%)}
+.tag{color:#ffb7bd;font-weight:bold;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(38px,6vw,66px);margin:12px 0}.hero p{max-width:540px;color:#d0d0d5;line-height:1.7}.hero .btn{margin:12px 8px 0 0}
+main{padding:0 5% 50px}.row{padding-top:28px}.row-head{display:flex;justify-content:space-between;align-items:center}.row h2{font-size:21px;margin:0 0 14px}.hint{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:15px}
+.card{background:var(--panel);border-radius:8px;overflow:hidden;border:1px solid #292c35;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#777}
+.poster{height:205px;display:flex;align-items:end;padding:14px;font-weight:900;font-size:19px;background:linear-gradient(145deg,#273f68,#9d2947)}
+.card:nth-child(3n+2) .poster{background:linear-gradient(145deg,#14504d,#34416d)}.card:nth-child(3n) .poster{background:linear-gradient(145deg,#70452c,#32264e)}
+.meta{padding:11px}.meta small{color:var(--muted)}.meta button{width:100%;margin-top:10px;background:#282b34;color:white;border:1px solid #4b4e58;padding:8px;border-radius:5px;cursor:pointer}
+.panel{margin:35px 0;background:#141720;border:1px solid #292e3a;border-radius:12px;padding:24px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.plan{padding:20px;border-radius:9px;background:#20232d;border:1px solid #414653}.plan.best{border:2px solid var(--red)}.price{font-size:34px;font-weight:900;margin:10px 0}.price small{font-size:13px;color:var(--muted);font-weight:normal}
+.plan p,.fine{color:var(--muted);font-size:13px;line-height:1.6}
+footer{padding:28px 5%;background:#101117;color:#9296a2;font-size:12px;line-height:1.7}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:18px}.box{background:#171a23;border:1px solid #414653;padding:25px;border-radius:12px;width:min(390px,100%)}.box h2{margin-top:0}.box input{display:block;width:100%;margin:10px 0;padding:12px;background:#0c0e14;color:white;border:1px solid #414653;border-radius:5px}.close{float:right;background:none;border:0;color:white;font-size:22px;cursor:pointer}
+@media(max-width:700px){header{gap:12px;padding:0 4%}.brand{font-size:16px}nav{gap:10px}nav a{font-size:12px}.search{display:none}.hero{padding-top:65px;min-height:370px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.poster{height:175px}}
+</style></head>
+<body>
+<header>
+ <div class="brand">ICONIC MOVIE SHOW</div>
+ <nav><a href="#home">Home</a><a href="#movies">Movies</a><a href="#plans">Plans</a></nav>
+ <div class="actions"><input class="search" id="search" placeholder="Search movies..." oninput="filterMovies()"><button class="btn" onclick="openModal()">Login</button></div>
+</header>
+<section class="hero" id="home">
+ <div class="tag">YOUR ENTERTAINMENT HUB</div>
+ <h1>Movies. Shows. <span style="color:#ff4652">Unlimited.</span></h1>
+ <p>আপনার পছন্দের সিনেমা ও শো এক জায়গায় খুঁজে নিন। বাংলা, হিন্দি, ইংরেজি এবং আরও অনেক ক্যাটাগরি ঘুরে দেখুন।</p>
+ <a href="#movies"><button class="btn">Explore Movies</button></a><a href="#plans"><button class="btn secondary">View Plans</button></a>
+</section>
+<main>
+ <section class="row" id="movies"><div class="row-head"><h2>Popular on Iconic</h2><span class="hint">Demo catalogue</span></div>
+ <div class="cards" id="catalog">
+  <article class="card" data-title="Bangla Drama"><div class="poster">BANGLA<br>DRAMA</div><div class="meta"><b>Bangla Drama</b><br><small>বাংলা • Drama</small><button onclick="watch()">▶ Watch</button></div></article>
+  <article class="card" data-title="Hindi Action"><div class="poster">HINDI<br>ACTION</div><div class="meta"><b>Hindi Action</b><br><small>হিন্দি • Action</small><button onclick="watch()">▶ Watch</button></div></article>
+  <article class="card" data-title="English Thriller"><div class="poster">ENGLISH<br>THRILLER</div><div class="meta"><b>English Thriller</b><br><small>English • Thriller</small><button onclick="watch()">▶ Watch</button></div></article>
+  <article class="card" data-title="South Cinema"><div class="poster">SOUTH<br>CINEMA</div><div class="meta"><b>South Cinema</b><br><small>দক্ষিণী • Action</small><button onclick="watch()">▶ Watch</button></div></article>
+  <article class="card" data-title="Family Movies"><div class="poster">FAMILY<br>NIGHT</div><div class="meta"><b>Family Movies</b><br><small>সব ভাষা • Family</small><button onclick="watch()">▶ Watch</button></div></article>
+  <article class="card" data-title="Classic Films"><div class="poster">CLASSIC<br>FILMS</div><div class="meta"><b>Classic Films</b><br><small>Classic • Drama</small><button onclick="watch()">▶ Watch</button></div></article>
+ </div></section>
+ <section class="panel" id="plans"><h2>Choose Your Plan</h2><div class="plans">
+  <div class="plan"><h3>Monthly</h3><div class="price">₹10 <small>/ month</small></div><p>১ মাসের সাবস্ক্রিপশন অ্যাক্সেস।</p><button class="btn" onclick="planInfo()">Choose Monthly</button></div>
+  <div class="plan best"><h3>Yearly</h3><div class="price">₹100 <small>/ year</small></div><p>পুরো ১ বছরের সাবস্ক্রিপশন অ্যাক্সেস।</p><button class="btn" onclick="planInfo()">Choose Yearly</button></div>
+ </div><p class="fine">Payment gateway এখনো যুক্ত হয়নি। পরে নিরাপদ পেমেন্ট ও সাবস্ক্রিপশন যাচাই যুক্ত করা হবে।</p></section>
+ <section class="panel"><h2>Admin & Content Management</h2><p class="fine">এই প্রিভিউতে Admin Panel-এর জায়গা রাখা হয়েছে। সিনেমা আপলোড, ব্যবহারকারী পরিচালনা এবং সাবস্ক্রিপশন নিয়ন্ত্রণের জন্য আলাদা সুরক্ষিত সার্ভার-সাইড অ্যাডমিন সিস্টেম তৈরি করতে হবে।</p></section>
+</main>
+<footer>© 2026 ICONIC MOVIE SHOW. এটি একটি ওয়েবসাইট প্রোটোটাইপ। এখানে দেখানো ক্যাটাগরি ও পোস্টার ডেমো। সিনেমা/শো প্রকাশ বা স্ট্রিম করার আগে প্রয়োজনীয় কপিরাইট ও বিতরণ-লাইসেন্স নিশ্চিত করুন।</footer>
+<div class="modal" id="loginModal"><div class="box"><button class="close" onclick="closeModal()">×</button><h2>Login / Sign Up</h2><p class="fine">ডেমো ফর্ম — এখনো অ্যাকাউন্ট তৈরি বা সংরক্ষণ করে না।</p><input placeholder="Mobile number or email"><input type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="alert('Login system এখনো চালু হয়নি।')">Continue</button></div></div>
+<script>
+function filterMovies(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.title.toLowerCase().includes(q)?'':'none')}
+function openModal(){document.getElementById('loginModal').style.display='flex'}function closeModal(){document.getElementById('loginModal').style.display='none'}
+function watch(){alert('ভিডিও প্লেয়ার এখনো যুক্ত হয়নি। লাইসেন্সপ্রাপ্ত কনটেন্ট ও ভিডিও হোস্টিং যোগ হলে চালু হবে।')}
+function planInfo(){alert('Subscription plan নির্বাচিত হয়েছে। Payment system পরে যুক্ত করা হবে।')}
+</script></body></html>
