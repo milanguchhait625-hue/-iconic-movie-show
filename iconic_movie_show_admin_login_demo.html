@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICONIC MOVIE SHOW · Admin Login Demo</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#151d32;--line:#27324b;--muted:#9aa7c2;--text:#f5f7ff;--accent:#8b5cf6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,sans-serif}header{padding:22px 5%;background:#10172a;border-bottom:1px solid var(--line)}h1{font-size:23px;margin:0}header p,.muted{color:var(--muted)}main{max-width:760px;margin:28px auto;padding:0 16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}.warn{background:#332514;border-color:#805b24;color:#ffe0a3;line-height:1.6}label{display:block;margin:12px 0 6px}input,button{width:100%;padding:12px;border-radius:10px;border:1px solid #3a4662;background:#0e1629;color:var(--text);font:inherit}button{background:var(--accent);border:0;font-weight:700;margin-top:14px}#dashboard{display:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{font-size:24px;font-weight:700}.foot{text-align:center;color:var(--muted);font-size:13px;padding:20px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>ICONIC MOVIE SHOW · Admin Panel</h1><p>অ্যাডমিন লগইন ও কনটেন্ট পরিচালনার UI ডেমো</p></header>
+<main>
+<section class="card warn"><strong>নিরাপত্তা নোট:</strong> এটি কেবল ডিজাইন/ফ্লো ডেমো। এখানে প্রবেশ-স্ক্রিন দেখালেও কোনো বাস্তব authentication নেই। GitHub Pages-এ রাখা HTML দিয়ে গোপন অ্যাডমিন প্যানেল সুরক্ষিত করা যায় না। লাইভ করার আগে server-side login, database, private media storage, age verification ও payment verification লাগবে।</section>
+<section class="card" id="login"><h2>অ্যাডমিন লগইন (ডেমো)</h2><p class="muted">এই ফর্মে কোনো আসল পাসওয়ার্ড দেবেন না।</p><label for="demoUser">অ্যাডমিন আইডি</label><input id="demoUser" autocomplete="off" placeholder="ডেমো আইডি লিখুন"><label for="demoPass">ডেমো পাসকোড</label><input id="demoPass" type="password" placeholder="যেকোনো ডেমো পাসকোড"><button id="enter">ডেমো ড্যাশবোর্ড দেখুন</button><p class="muted" id="msg" aria-live="polite"></p></section>
+<section class="card" id="dashboard"><h2>ড্যাশবোর্ড প্রিভিউ</h2><div class="grid"><div class="card"><div class="muted">মেম্বারশিপ মূল্য</div><div class="stat">₹৯</div><div class="muted">৩০ দিন</div></div><div class="card"><div class="muted">সদস্য</div><div class="stat">—</div><div class="muted">ডেটাবেস যুক্ত নয়</div></div></div><h3>পরবর্তী লাইভ ফিচার</h3><ul><li>নিরাপদ অ্যাডমিন authentication ও role control</li><li>অনুমোদিত ভিডিওর private upload/storage</li><li>প্রাপ্তবয়স্ক বয়স যাচাই ও সম্মতি/অধিকার রেকর্ড</li><li>পেমেন্ট যাচাই এবং ৩০ দিনের সদস্যপদ</li><li>অভিযোগ, কনটেন্ট সরানো ও audit log</li></ul><button class="muted" id="logout">ডেমো থেকে বের হন</button></section>
+</main><div class="foot">ICONIC MOVIE SHOW · Demo only</div>
+<script>
+const login=document.getElementById('login'),dash=document.getElementById('dashboard'),msg=document.getElementById('msg');document.getElementById('enter').onclick=()=>{if(!document.getElementById('demoUser').value.trim()||!document.getElementById('demoPass').value){msg.textContent='ডেমো আইডি ও পাসকোড লিখুন।';return}login.style.display='none';dash.style.display='block'};document.getElementById('logout').onclick=()=>{dash.style.display='none';login.style.display='block';document.getElementById('demoPass').value='';msg.textContent='ডেমো থেকে বের হয়েছেন।'};
+</script></body></html>
