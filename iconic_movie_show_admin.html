@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICONIC MOVIE SHOW — Admin Panel</title>
+<style>
+:root{--bg:#0b1020;--card:#151d32;--muted:#9aa7c2;--text:#f5f7ff;--accent:#8b5cf6;--line:#27324b;--ok:#22c55e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 5%;border-bottom:1px solid var(--line);background:#10172a}header h1{margin:0;font-size:22px}header p{margin:6px 0 0;color:var(--muted)}main{max-width:1050px;margin:26px auto;padding:0 16px}.notice{background:#332514;border:1px solid #805b24;color:#ffe0a3;padding:14px;border-radius:12px;line-height:1.55;margin-bottom:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px}.card h2{font-size:17px;margin:0 0 14px}.stat{font-size:27px;font-weight:700}.muted{color:var(--muted);font-size:13px}label{display:block;margin:12px 0 6px;color:#cbd5e1}input,select,button{width:100%;border-radius:9px;padding:11px;border:1px solid #3a4662;background:#0e1629;color:var(--text);font:inherit}input[type=file]{padding:9px}button{background:var(--accent);border:0;font-weight:650;cursor:pointer;margin-top:12px}button.secondary{background:#27324b}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.items{margin-top:14px}.item{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.thumb{width:58px;height:42px;object-fit:cover;border-radius:7px;background:#26314b}.item strong{display:block}.tag{font-size:11px;color:#c4b5fd}.footer{color:var(--muted);font-size:12px;text-align:center;padding:25px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><h1>ICONIC MOVIE SHOW · Admin Panel</h1><p>কনটেন্ট ও মেম্বারশিপ পরিচালনার ডেমো ড্যাশবোর্ড</p></header>
+<main>
+<div class="notice"><strong>গুরুত্বপূর্ণ:</strong> এটি শুধু ফ্রন্টএন্ড ডেমো। এখানে কোনো আসল লগইন, পেমেন্ট, সদস্য-তথ্য সংরক্ষণ বা সার্ভারে ভিডিও আপলোড হয় না। লাইভ করার আগে নিরাপদ backend, database, age-verification এবং payment gateway যুক্ত করতে হবে। কেবল আইনসম্মত কনটেন্ট, অধিকারীর অনুমতি এবং ভিডিওতে থাকা প্রত্যেক প্রাপ্তবয়স্ক ব্যক্তির স্পষ্ট সম্মতিসহ কনটেন্ট প্রকাশ করুন।</div>
+<section class="grid">
+<div class="card"><div class="muted">মেম্বারশিপ মূল্য</div><div class="stat">₹৯</div><div class="muted">৩০ দিনের অ্যাক্সেস · ডেমো</div></div>
+<div class="card"><div class="muted">মোট সদস্য</div><div class="stat">—</div><div class="muted">Backend যুক্ত হলে দেখা যাবে</div></div>
+<div class="card"><div class="muted">পেমেন্ট</div><div class="stat">সংযুক্ত নয়</div><div class="muted">Payment gateway প্রয়োজন</div></div>
+</section>
+<section class="grid" style="margin-top:16px">
+<div class="card"><h2>কনটেন্ট যোগ করুন (লোকাল প্রিভিউ)</h2>
+<label for="title">ভিডিওর নাম</label><input id="title" placeholder="কনটেন্টের নাম লিখুন">
+<label for="category">ক্যাটাগরি</label><select id="category"><option>অন্যান্য</option><option>শিক্ষামূলক</option><option>বিনোদন</option><option>অনুমোদিত ১৮+ কনটেন্ট</option></select>
+<label for="file">ভিডিও ফাইল নির্বাচন</label><input id="file" type="file" accept="video/*">
+<label><input id="rights" type="checkbox" style="width:auto"> আমার কাছে প্রকাশের অধিকার ও সংশ্লিষ্ট সকলের সম্মতি আছে</label>
+<button id="add">প্রিভিউ তালিকায় যোগ করুন</button><p class="muted">ফাইলটি শুধু এই ব্রাউজারে প্রিভিউ হবে; অন্য দর্শকরা দেখতে পাবে না।</p>
+</div>
+<div class="card"><h2>সাইট সেটিংস</h2>
+<label>মেম্বারশিপ ফি (₹)</label><input value="9" disabled>
+<label>অ্যাক্সেসের মেয়াদ</label><input value="৩০ দিন" disabled>
+<label>বয়স যাচাই</label><input value="লাইভ সাইটে backend দিয়ে যুক্ত করতে হবে" disabled>
+<label>পেমেন্ট ব্যবস্থা</label><input value="এখনও সংযুক্ত নয়" disabled>
+<p class="muted">নিরাপদ authentication ও server-side access control ছাড়া এই প্যানেলকে পাবলিক সার্ভারে ব্যবহার করবেন না।</p>
+</div></section>
+<section class="card items"><h2>এই সেশনের প্রিভিউ কনটেন্ট</h2><div id="list" class="muted">এখনও কিছু যোগ করা হয়নি।</div></section>
+</main><div class="footer">ICONIC MOVIE SHOW · Admin demo</div>
+<script>
+const title=document.getElementById('title'),file=document.getElementById('file'),category=document.getElementById('category'),rights=document.getElementById('rights'),list=document.getElementById('list');
+document.getElementById('add').addEventListener('click',()=>{const f=file.files[0],name=title.value.trim();if(!name||!f){alert('নাম এবং ভিডিও ফাইল নির্বাচন করুন।');return}if(!rights.checked){alert('প্রকাশের অধিকার ও সংশ্লিষ্ট সকলের সম্মতি নিশ্চিত করুন।');return}const url=URL.createObjectURL(f);if(list.textContent.includes('এখনও'))list.textContent='';const item=document.createElement('div');item.className='item';const video=document.createElement('video');video.className='thumb';video.src=url;video.muted=true;const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=name;const small=document.createElement('span');small.className='tag';small.textContent=category.value+' · শুধু লোকাল প্রিভিউ';info.append(strong,small);item.append(video,info);list.append(item);title.value='';file.value='';rights.checked=false});
+</script></body></html>
